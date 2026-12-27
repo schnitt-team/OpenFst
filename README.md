@@ -9,7 +9,7 @@
 * pre-built Python wheels for OpenFst
 * fork of legacy packages from: https://www.openfst.org/twiki/bin/view/FST/FstDownload
 * see also  
-  - https://github.com/google-research/openfst : latest-greatest
+  - https://github.com/google-research/openfst : Google's official repo
   - https://github.com/alphacep/openfst : patches from Nickolay V. Shmyrev
 
 
@@ -119,3 +119,5 @@ upstream/v1.8.5       # as-is forked from official repo
 dev/v1.8.5            # integration branch for a specific version
 feat/v1.8.5/new-feat  # feature branch
 ```
+
+
