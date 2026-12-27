@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "cython"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pywrapfst"
+version = "1.8.5"
+description = "OpenFst Python bindings"
+readme = "README.md"
+requires-python = ">=3.10"

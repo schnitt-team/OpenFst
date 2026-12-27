@@ -1,0 +1,11 @@
+release/build/
+release/dist/
+build/
+.libs/
+.deps/
+**.o
+**.lo
+**.la
+
+Makefile
+!release/Makefile
