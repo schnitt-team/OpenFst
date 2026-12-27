@@ -19,16 +19,26 @@
 
 # Build OpenFst Python wheel
 * build with `make`
-```
+* makefile is in dir `release`, target is `dist`
+```bash
 make -C release dist
 ```
+* check output
+```
+$ tree /tmp/openfst-build/stage-05-dist/
+/tmp/openfst-build/stage-05-dist/
+├── pywrapfst-1.8.5-cp310-cp310-manylinux_2_39_x86_64.whl
+├── pywrapfst-1.8.5-cp311-cp311-manylinux_2_39_x86_64.whl
+├── pywrapfst-1.8.5-cp312-cp312-manylinux_2_39_x86_64.whl
+└── pywrapfst-1.8.5-cp313-cp313-manylinux_2_39_x86_64.whl
+```
 
-* install into your env
+* install the wheel into your env
 
 ```
 uv venv 
 source ./venv/bin/activate
-uv pip install /
+uv pip install /tmp/openfst-build/stage-05-dist/pywrapfst-1.8.5-cp310-cp310-manylinux_2_39_x86_64.whl
 ```
 
 
