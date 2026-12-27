@@ -58,7 +58,7 @@ jobs:
         id: version
         run: |
           VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('release/pyproject.toml','rb'))['project']['version'])")
-          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
       - name: Create tag on built commit
         env:
