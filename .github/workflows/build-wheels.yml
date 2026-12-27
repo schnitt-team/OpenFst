@@ -18,6 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install build tools
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            make gcc-c++ autoconf automake libtool
+
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
