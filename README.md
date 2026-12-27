@@ -1,4 +1,18 @@
-# OpenFst - fork to build Python wheels 
+[![License](https://shields.io)](https://github.com)
+[![C++17](https://shields.io)](https://isocpp.org)
+[![Python 3.10](https://shields.io)](https://python.org)
+[![Python 3.11](https://shields.io)](https://python.org)
+[![Python 3.12](https://shields.io)](https://python.org)
+[![Python 3.13](https://shields.io)](https://python.org)
+
+[![License](https://img.shields.io/github/license/OWNER/REPO?style=flat-square)](https://github.com/OWNER/REPO/blob/main/LICENSE)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg?style=flat-square&logo=cplusplus)](https://isocpp.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+
+<div align="center">
+# OpenFst - a fork for Python wheels 
+</div>
+
 * this is a public fork from https://www.openfst.org/twiki/bin/view/FST/FstDownload
 * see also  
   - https://github.com/google-research/openfst : latest-greatest
