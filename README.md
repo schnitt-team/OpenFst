@@ -1,27 +1,19 @@
-<div align="center">
-
+![OpenFst Logo](docs/images/logo.svg)
 # OpenFst — Python Wheels
 
 [![License](https://img.shields.io/github/license/schnitt-team/OpenFst?style=flat-square)](https://github.com/schnitt-team/OpenFst/blob/dev/v1.8.5/LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg?style=flat-square&logo=cplusplus)](https://isocpp.org/)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-*Pre-built Python wheels for OpenFst.*
-
-</div>
 
 
-
-[![License](https://img.shields.io/github/license/OWNER/REPO?style=flat-square)](https://github.com/OWNER/REPO/blob/main/LICENSE)
-[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg?style=flat-square&logo=cplusplus)](https://isocpp.org/)
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
 # OpenFst - a fork for Python wheels 
-* this is a public fork from https://www.openfst.org/twiki/bin/view/FST/FstDownload
+* Pre-built Python wheels for OpenFst
+* fork of legacy packages from: https://www.openfst.org/twiki/bin/view/FST/FstDownload
 * see also  
   - https://github.com/google-research/openfst : latest-greatest
   - https://github.com/alphacep/openfst : patches from Nickolay V. Shmyrev
-
 
 
 
