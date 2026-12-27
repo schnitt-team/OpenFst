@@ -1,0 +1,89 @@
+name: build-wheels
+
+on:
+  push:
+    branches:
+      - 'dev/**'
+      - 'rel/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wheels:
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/pypa/manylinux_2_28_x86_64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Build and bundle wheels
+        # Makefile lives in release/; WS_DIR in that Makefile is /tmp/openfst-build
+        run: make -C release dist
+
+      - name: Upload wheels
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheels
+          path: /tmp/openfst-build/stage-05-dist/*.whl
+          if-no-files-found: error
+
+  release:
+    # Runs only for rel/* pushes whose build succeeded. Creates tag v<version>
+    # on the built commit, then publishes the wheels as a GitHub release.
+    needs: build-wheels
+    if: startsWith(github.ref, 'refs/heads/rel/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version from pyproject.toml
+        id: version
+        run: |
+          VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('release/pyproject.toml','rb'))['project']['version'])")
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Create tag on built commit
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          REMOTE_SHA=$(git ls-remote --tags origin "refs/tags/$TAG" | awk '{print $1}')
+          if [ -z "$REMOTE_SHA" ]; then
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "refs/tags/$TAG"
+          elif [ "$REMOTE_SHA" != "$GITHUB_SHA" ]; then
+            echo "::error::$TAG already exists at $REMOTE_SHA. Bump the version in pyproject.toml."
+            exit 1
+          else
+            echo "$TAG already points at this commit; reusing it."
+          fi
+
+      - name: Download wheels
+        uses: actions/download-artifact@v4
+        with:
+          name: wheels
+          path: dist/
+
+      - name: Create or update GitHub release
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.whl --clobber
+          else
+            gh release create "$TAG" dist/*.whl \
+              --title "$TAG" \
+              --generate-notes
+          fi
