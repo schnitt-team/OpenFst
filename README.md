@@ -2,9 +2,9 @@
 
 # OpenFst — Python Wheels
 
-[![License](https://shields.io)](./LICENSE)
-[![C++17](https://shields.io)](https://isocpp.org/)
-[![Python](https://shields.io)](https://www.python.org/)
+[![License](https://img.shields.io/github/license/schnitt-team/OpenFst?style=flat-square)](https://github.com/schnitt-team/OpenFst/blob/dev/v1.8.5/LICENSE)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg?style=flat-square&logo=cplusplus)](https://isocpp.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
 *Pre-built Python wheels for OpenFst.*
 
