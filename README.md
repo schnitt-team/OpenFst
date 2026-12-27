@@ -1,7 +1,8 @@
-# OpenFst - fork Python 
-* this is a public fork of https://www.openfst.org/twiki/bin/view/FST/FstDownload
-* there is also 
-
+# OpenFst - fork to build Python wheels 
+* this is a public fork from https://www.openfst.org/twiki/bin/view/FST/FstDownload
+* see also  
+  - https://github.com/google-research/openfst : latest-greatest
+  - https://github.com/alphacep/openfst : patches from Nickolay V. Shmyrev
 # Build with Make 
 
 ## Default build 
@@ -89,6 +90,6 @@ $ tree -d /opt/openfst/v1.8.5
 
 ```bash
 upstream/v1.8.5       # as-is forked from official repo
-dev/v1.8.5            # integration branch for specific version
+dev/v1.8.5            # integration branch for a specific version
 feat/v1.8.5/new-feat  # feature branch
 ```

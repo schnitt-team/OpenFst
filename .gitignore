@@ -9,3 +9,27 @@ build/
 
 Makefile
 !release/Makefile
+
+# autotools output, regenerate with `autoreconf -fi`
+Makefile.in
+/aclocal.m4
+/autom4te.cache/
+/configure
+/configure~
+/config.h.in
+/config.h.in~
+/config.guess
+/config.sub
+/ar-lib
+/compile
+/depcomp
+/install-sh
+/ltmain.sh
+/missing
+/py-compile
+/test-driver
+/m4/libtool.m4
+/m4/ltoptions.m4
+/m4/ltsugar.m4
+/m4/ltversion.m4
+/m4/lt~obsolete.m4

@@ -14,24 +14,29 @@ STAGE_LIB    := $(INSTALL_DIR)/lib/libfst.so
 CPP_SRC      := $(REPO_ROOT)/src/extensions/python/pywrapfst.cpp
 SETUP_PY     := $(SCRIPT_DIR)/setup.py
 
-.PHONY: all configure build wheels clean-wheels clean reconfigure setup-auditwheel dist
+.PHONY: all configure build wheels clean-wheels clean reconfigure setup-auditwheel dist bootstrap
 all: dist
 
 configure: $(OBJ_MAKEFILE)
 build: $(STAGE_LIB)
 wheels: $(WHEEL_DIR)/.built
 dist: $(DIST_DIR)/.bundled
+bootstrap: $(REPO_ROOT)/configure
 
 reconfigure:
 	rm -f $(OBJ_MAKEFILE) $(STAGE_LIB)
 	$(MAKE) configure
+
+# Generate configure, Makefile.in etc. (ignored by git)
+$(REPO_ROOT)/configure: $(REPO_ROOT)/configure.ac
+	cd $(REPO_ROOT) && autoreconf -fi
 
 # 0. dependencies
 setup-auditwheel:
 	uv tool install --with patchelf auditwheel
 
 # 1. configure
-$(OBJ_MAKEFILE):
+$(OBJ_MAKEFILE): $(REPO_ROOT)/configure
 	mkdir -p $(BLD_DIR) $(INSTALL_DIR)
 	cd $(BLD_DIR) && $(REPO_ROOT)/configure --prefix=$(INSTALL_DIR) --enable-fsts --enable-far
 
