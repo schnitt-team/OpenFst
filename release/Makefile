@@ -49,7 +49,7 @@ $(STAGE_LIB): $(OBJ_MAKEFILE)
 $(WHEEL_DIR)/.built: $(STAGE_LIB) $(SETUP_PY) $(CPP_SRC)
 	rm -rf $(WHEEL_DIR) && mkdir -p $(WHEEL_DIR)
 	for py_ver in $(PY_VERSIONS); do \
-		INSTALL_DIR=$(INSTALL_DIR) uv run --no-project --python $$py_ver \
+		INSTALL_DIR=$(INSTALL_DIR) uv run --managed-python --no-project --python $$py_ver \
 			--with setuptools --with wheel \
 			python $(SETUP_PY) \
 				build --build-base $(PYBLD_DIR)/python-v$$py_ver \
