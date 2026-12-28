@@ -65,6 +65,10 @@ $(DIST_DIR)/.bundled: $(WHEEL_DIR)/.built
 		uvx --with patchelf auditwheel repair $(WHEEL_DIR)/*.whl -w $(DIST_DIR)
 	touch $@
 
+# Capture EE
+%:
+	$(error No rule to make target '$@')
+
 clean-wheels:
 	rm -rf $(WS_DIR)/python-v* $(WHEEL_DIR) $(DIST_DIR)
 

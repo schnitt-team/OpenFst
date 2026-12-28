@@ -1,15 +1,27 @@
 # OpenFst - fork to build Python wheels 
 * this is a public fork from https://www.openfst.org/twiki/bin/view/FST/FstDownload
 * see also  
-  - https://github.com/google-research/openfst : latest-greatest
+  - https://github.com/google-research/openfst : the official Google repository
   - https://github.com/alphacep/openfst : patches from Nickolay V. Shmyrev
 # Build with Make 
+* this works for my setup
+```bash 
+./build-with-make.sh
+```
 
-## Default build 
-* configure project and add missing dependencies
+## Default build steps 
+* configure project 
+* add missing dependencies - if needed
 ```bash
 ./configure
+```
+* make sure use more than 1 core 
+```bash
 make -j4 
+```
+* installs system-wide : probably not what you want
+  * to specify install dir: use a `--prefix` path with `configure`   
+```bash
 make install
 ```
 
@@ -20,12 +32,10 @@ make install
 ```bash
 make -j8
 
-# look for the binary
+# when done -> look for the 'pywrapfst' binary
 ldd ./src/extensions/python/.libs/pywrapfst.so
 ```
-* it should result in 
-
-
+*  install
 ```
 make install 
 ```
@@ -49,17 +59,16 @@ make install
   --enable-python          \
   --enable-special
 ```
-* select number of cores to build with
+* select the number of cores for compilation
 ```bash 
 make -j12
-# if there is enough memory, use all the cores
-# make  `-j$(nproc)` 
+# use all the cores, if there is enough memory 
+# make -j$(nproc) 
 ```
 ```bash
 make install 
 ```
-If successful, the result as follows: 
-
+* check prefix dir
 ``` 
 $ tree -d /opt/openfst/v1.8.5
 /opt/openfst/v1.8.5
@@ -85,7 +94,6 @@ $ tree -d /opt/openfst/v1.8.5
 
 ```
 
-# Dev Notes
 ## Git Branching
 
 ```bash
